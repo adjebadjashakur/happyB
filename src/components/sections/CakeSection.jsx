@@ -435,63 +435,138 @@ export default function CakeSection() {
   const allOut = litCount === 0;
   const { gateau } = texts;
 
+  const glowStrength = litCount / 20;
+
   return (
     <section className="bg-section-blush relative overflow-hidden px-4 py-20 sm:py-28" aria-label={gateau.titre}>
+      <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center" aria-hidden="true">
+        <div className="h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(237,211,149,0.42)_0%,rgba(245,204,216,0.18)_42%,transparent_72%)] blur-2xl" />
+      </div>
+
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow={gateau.eyebrow} titre={gateau.titre} sousTitre={gateau.sousTitre} />
 
-        {/* Cadre carré (aspect-square) pour correspondre exactement à la caméra perspective */}
-        <div className="relative mx-auto aspect-square w-full max-w-[520px]">
-          <div
-            ref={stageRef}
-            className="relative h-full w-full overflow-hidden rounded-[36px] border border-gold/25 bg-gradient-to-b from-cream/80 via-blush/45 to-powder/30 shadow-luxe"
-            {...(webglAvailable && isActive ? { 'data-webgl-scene': 'cake' } : {})}
-          >
-            {webglAvailable && isActive ? (
-              <ErrorBoundary
-                fallback={
-                  <CakeOverlayPoster
-                    litMap={litMap}
-                    onExtinguish={extinguishOne}
-                    htmlSmoke={htmlSmoke}
-                    relitTick={relitTick}
-                  />
-                }
-              >
-                <Suspense
-                  fallback={
+        <div className="mx-auto max-w-[620px]">
+          <FadeContent scrub className="relative">
+            {/* Halo chaleureux derrière le gâteau */}
+            <div
+              className="pointer-events-none absolute left-1/2 top-[44%] -z-0 h-[78%] w-[92%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl transition-opacity duration-700"
+              style={{
+                background:
+                  'radial-gradient(ellipse at 50% 40%, rgba(255,225,150,0.72) 0%, rgba(243,184,205,0.32) 35%, rgba(255,249,243,0.0) 72%)',
+                opacity: 0.35 + glowStrength * 0.65,
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="card-luxe gold-frame relative overflow-visible rounded-[38px] p-3 shadow-luxe sm:p-5">
+              {/* Petites étincelles décoratives */}
+              <span className="pointer-events-none absolute -left-2 top-10 text-xl text-gold/60 sm:left-2 sm:text-2xl" aria-hidden="true">✦</span>
+              <span className="pointer-events-none absolute -right-1 top-16 text-sm text-rose/50 sm:right-3 sm:text-lg" aria-hidden="true">✦</span>
+              <span className="pointer-events-none absolute bottom-16 -left-1 text-sm text-rose/40 sm:left-4" aria-hidden="true">♥</span>
+              <span className="pointer-events-none absolute -right-1 bottom-20 text-lg text-gold/55 sm:right-4" aria-hidden="true">✦</span>
+
+              <div className="mb-3 flex items-center justify-between gap-3 px-1 sm:mb-4 sm:px-2">
+                <div className="flex items-center gap-2">
+                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blush text-base shadow-inner" aria-hidden="true">🎂</span>
+                  <div className="leading-tight">
+                    <p className="font-script text-2xl text-berry sm:text-3xl">Pour Farida</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep">20 ans de lumière</p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-cream/90 px-3 py-1.5 text-[11px] font-semibold text-berry shadow-card backdrop-blur sm:text-xs">
+                  <span aria-hidden="true">🕯</span>
+                  <span>{litCount}</span>
+                  <span className="text-muted">/ 20</span>
+                </span>
+              </div>
+
+              {/* Scène gâteau (carrée = caméra perspective cohérente) */}
+              <div className="relative mx-auto aspect-square w-full max-w-[520px]">
+                <div
+                  ref={stageRef}
+                  className="relative h-full w-full overflow-hidden rounded-[30px] border border-gold/30 bg-[radial-gradient(ellipse_at_50%_22%,rgba(255,244,214,0.95)_0%,rgba(255,239,233,0.82)_34%,rgba(246,221,228,0.72)_68%,rgba(245,231,220,0.95)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_44px_-20px_rgba(157,82,107,0.35)]"
+                  {...(webglAvailable && isActive ? { 'data-webgl-scene': 'cake' } : {})}
+                >
+                  {/* Vignette douce pour faire ressortir le gâteau */}
+                  <div className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(ellipse_at_50%_45%,transparent_45%,rgba(120,58,79,0.08)_100%)]" aria-hidden="true" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-24 bg-gradient-to-t from-[#eecfbe]/35 to-transparent" aria-hidden="true" />
+
+                  {webglAvailable && isActive ? (
+                    <ErrorBoundary
+                      fallback={
+                        <CakeOverlayPoster
+                          litMap={litMap}
+                          onExtinguish={extinguishOne}
+                          htmlSmoke={htmlSmoke}
+                          relitTick={relitTick}
+                        />
+                      }
+                    >
+                      <Suspense
+                        fallback={
+                          <CakeOverlayPoster
+                            litMap={litMap}
+                            onExtinguish={extinguishOne}
+                            htmlSmoke={htmlSmoke}
+                            relitTick={relitTick}
+                          />
+                        }
+                      >
+                        <CakeCanvas
+                          litMap={litMap}
+                          onExtinguish={extinguishOne}
+                          smokeKeys={smokeKeys}
+                          reducedMotion={reducedMotion}
+                        />
+                      </Suspense>
+                    </ErrorBoundary>
+                  ) : (
                     <CakeOverlayPoster
                       litMap={litMap}
                       onExtinguish={extinguishOne}
                       htmlSmoke={htmlSmoke}
                       relitTick={relitTick}
                     />
-                  }
-                >
-                  <CakeCanvas
-                    litMap={litMap}
-                    onExtinguish={extinguishOne}
-                    smokeKeys={smokeKeys}
-                    reducedMotion={reducedMotion}
-                  />
-                </Suspense>
-              </ErrorBoundary>
-            ) : (
-              <CakeOverlayPoster
-                litMap={litMap}
-                onExtinguish={extinguishOne}
-                htmlSmoke={htmlSmoke}
-                relitTick={relitTick}
-              />
-            )}
-          </div>
+                  )}
+                </div>
 
-          {/* Compteur de bougies restantes */}
-          <div className="pointer-events-none absolute left-1/2 top-3 -translate-x-1/2">
-            <span className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-cream/90 px-4 py-1.5 text-xs font-semibold text-berry shadow-card backdrop-blur">
-              🕯 {gateau.restant(litCount)}
-            </span>
-          </div>
+                {/* Badge d'état flottant */}
+                <div className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-cream/92 px-4 py-1.5 text-[11px] font-semibold text-berry shadow-card backdrop-blur sm:text-xs">
+                    <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: allOut ? '#C9A24B' : '#F0A45C', boxShadow: allOut ? 'none' : '0 0 8px rgba(255,180,90,0.9)' }} aria-hidden="true" />
+                    {gateau.restant(litCount)}
+                  </span>
+                </div>
+              </div>
+
+              {/* Progression douce (20 points) */}
+              <div className="mx-auto mt-4 flex max-w-[360px] flex-col items-center gap-2 px-2">
+                <div className="flex w-full items-center justify-between gap-1" aria-hidden="true">
+                  {litMap.map((lit, i) => (
+                    <span
+                      key={i}
+                      className="h-1.5 flex-1 rounded-full transition-all duration-500"
+                      style={{
+                        background: lit
+                          ? 'linear-gradient(90deg, #F0B86A, #DE84A0)'
+                          : 'rgba(201,162,75,0.18)',
+                        transform: lit ? 'scaleY(1)' : 'scaleY(0.75)',
+                        opacity: lit ? 1 : 0.7,
+                      }}
+                    />
+                  ))}
+                </div>
+                <p className="text-center text-[11px] leading-relaxed text-muted sm:text-xs">
+                  {allOut
+                    ? 'Ton vœu est prêt… ferme les yeux et laisse la magie faire le reste.'
+                    : litCount === 20
+                      ? 'Touche une flamme pour l’éteindre, ou souffle tout d’un coup.'
+                      : gateau.restant(litCount) + ' — continue à souffler doucement…'}
+                </p>
+              </div>
+            </div>
+          </FadeContent>
         </div>
 
         {/* Contrôles et message final */}
@@ -541,9 +616,6 @@ export default function CakeSection() {
             </div>
           </div>
 
-          {!allOut && litCount < 20 ? (
-            <p className="mt-4 text-xs text-muted">Continue à toucher les flammes restantes pour toutes les éteindre ✨</p>
-          ) : null}
           {!allOut ? (
             <p className="sr-only">
               {gateau.souhait} — {gateau.sousSouhait}

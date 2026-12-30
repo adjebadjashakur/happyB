@@ -188,7 +188,7 @@ function PageContent() {
           </div>
           <WishesSection />
           <LetterSection />
-          <div id="gateau">
+          <div data-section-lazy="gateau">
             <Suspense fallback={<div className="h-[80vh] bg-section-blush" aria-hidden="true" />}>
               <CakeSection />
             </Suspense>
