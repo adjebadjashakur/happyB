@@ -68,7 +68,7 @@ export default function Countdown() {
     <section
       id="compte-a-rebours"
       ref={sectionRef}
-      className="bg-section-blush relative overflow-hidden px-4 py-20 sm:py-28"
+      className="bg-section-blush relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28"
       aria-label={texts.countdown.titre}
     >
       <div className="mx-auto max-w-4xl">

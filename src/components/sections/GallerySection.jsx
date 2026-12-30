@@ -140,7 +140,7 @@ export default function GallerySection() {
   }, []);
 
   return (
-    <section className="bg-cream relative overflow-hidden py-20 sm:py-28" aria-label={texts.galerie.titre}>
+    <section className="bg-cream relative overflow-hidden py-12 sm:py-20 lg:py-28" aria-label={texts.galerie.titre}>
       <div className="mx-auto max-w-6xl px-4">
         <SectionHeading
           eyebrow={texts.galerie.eyebrow}
@@ -152,7 +152,7 @@ export default function GallerySection() {
       {/* Carrousel circulaire WebGL (CircularGallery) + secours CSS */}
       <div
         ref={circularBoxRef}
-        className="mx-auto h-[430px] w-full max-w-6xl sm:h-[540px]"
+        className="mx-auto h-[380px] w-full max-w-6xl sm:h-[460px] lg:h-[540px]"
         {...(webglAvailable && isActive ? { 'data-webgl-scene': 'gallery-circular' } : {})}
       >
         {webglAvailable && isActive ? (
@@ -192,7 +192,7 @@ export default function GallerySection() {
       />
 
       {/* Masonry plein écran — monté seulement à proximité du viewport (images lazy garanties) */}
-      <div ref={masonryRef} className="mx-auto mt-16 w-full max-w-[1440px] px-3 sm:mt-20 sm:px-6">
+      <div ref={masonryRef} className="mx-auto mt-12 w-full max-w-[1440px] px-3 sm:mt-16 sm:px-6">
         <div className="mb-6 flex flex-col items-center gap-2 text-center">
           <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-gold-deep">Album complet</span>
           <p className="text-sm text-muted">{texts.galerie.sousTitreMasonry}</p>
@@ -223,7 +223,7 @@ export default function GallerySection() {
       </div>
 
       {/* Vidéos — la musique se met en pause pendant la lecture */}
-      <div className="mx-auto mt-20 max-w-4xl px-4 sm:mt-28">
+      <div className="mx-auto mt-12 max-w-4xl px-4 sm:mt-20 lg:mt-28">
         <SectionHeading eyebrow={texts.videos.eyebrow} titre={texts.videos.titre} sousTitre={texts.videos.sousTitre} />
         <div className="grid grid-cols-1 gap-8">
           {medias.videos.map((v) => (

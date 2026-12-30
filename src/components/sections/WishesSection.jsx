@@ -114,7 +114,7 @@ export default function WishesSection() {
   const { voeux } = texts;
 
   return (
-    <section id="voeux" className="bg-section-blush relative overflow-hidden px-4 py-20 sm:py-28" aria-label={voeux.titre}>
+    <section id="voeux" className="bg-section-blush relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={voeux.titre}>
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow={voeux.eyebrow} titre={voeux.titre} sousTitre={voeux.sousTitre} />
 
@@ -127,10 +127,10 @@ export default function WishesSection() {
                 intensity={0.85}
                 spotlightSize={280}
                 borderGlow={0.7}
-                className="flex h-full flex-col justify-between rounded-[28px] p-6 sm:p-8"
+                className="flex h-full flex-col justify-between rounded-[24px] p-4 sm:rounded-[28px] sm:p-8"
                 style={{
                   background: 'linear-gradient(155deg, rgba(255,252,248,0.96), rgba(255,246,242,0.9))',
-                  borderRadius: '28px',
+                  borderRadius: '24px',
                   boxShadow: '0 18px 44px -24px rgba(157, 82, 107, 0.26)',
                 }}
               >

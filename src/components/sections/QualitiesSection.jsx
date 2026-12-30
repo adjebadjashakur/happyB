@@ -10,7 +10,7 @@ export default function QualitiesSection() {
   const { qualites } = texts;
 
   return (
-    <section id="qualites" className="bg-atelier relative overflow-hidden px-4 py-20 sm:py-28" aria-label={qualites.titre}>
+    <section id="qualites" className="bg-atelier relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={qualites.titre}>
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow={qualites.eyebrow} titre={qualites.titre} sousTitre={qualites.sousTitre} />
 

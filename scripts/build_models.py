@@ -762,8 +762,18 @@ render_scene_png([boite_body, boite_lid], f'{ROOT}/public/cutouts/boite-cadeau.p
 gateau = build_gateau()
 export_glb([gateau], f'{ROOT}/public/models/gateau.glb')
 candles_png = build_candle_meshes()
-cam_gateau = Camera((0.0, 5.2, 8.6), (0.0, 1.75, 0.0), 34.0)
-render_scene_png([gateau, candles_png], f'{ROOT}/public/cutouts/gateau.png', cam_gateau, size=800, bg_shadow=True)
+# Caméra 4:5 partagée avec CAKE_CAMERA (src/utils/cakeCandles.js) :
+# rendu carré supersamplé puis recadrage central 4:5 -> perspective identique à Three.js (fov vertical).
+cam_gateau = Camera((0.0, 8.5, 10.5), (0.0, 1.45, 0.0), 30.0)
+_gateau_sq = f'{ROOT}/public/cutouts/.gateau_sq_tmp.png'
+render_scene_png([gateau, candles_png], _gateau_sq, cam_gateau, size=1600, bg_shadow=True)
+_gimg = Image.open(_gateau_sq)
+_gw = int(round(_gimg.size[0] * 0.8))
+_gx = (_gimg.size[0] - _gw) // 2
+_gout = _gimg.crop((_gx, 0, _gx + _gw, _gimg.size[1])).resize((800, 1000), Image.Resampling.LANCZOS)
+_gout.save(f'{ROOT}/public/cutouts/gateau.png')
+os.remove(_gateau_sq)
+print('PNG: gateau.png size=%s bbox=%s' % (_gout.size, _gout.getbbox()))
 
 # Roses bouquet
 rose_pal = [

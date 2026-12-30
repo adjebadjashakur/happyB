@@ -7,7 +7,7 @@ export default function SectionHeading({ eyebrow, titre, sousTitre, align = 'cen
   const alignClass = align === 'center' ? 'items-center text-center' : 'items-start text-left';
 
   return (
-    <div className={`mb-10 flex flex-col gap-3 sm:mb-14 ${alignClass}`}>
+    <div className={`mb-7 flex flex-col gap-3 sm:mb-10 lg:mb-14 ${alignClass}`}>
       {eyebrow ? (
         <FadeContent scrub duration={700}>
           <div className="ornament-line">

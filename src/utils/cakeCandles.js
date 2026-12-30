@@ -9,10 +9,15 @@
  * 2) au calque interactif placé sur le PNG détouré gateau.png (même caméra perspective).
  */
 
+/**
+ * Caméra unique partagée par la scène 3D, le PNG détouré (gateau.png, 800×1000)
+ * et le calque HTML de flammes. Le cadre de la scène est en ratio 4:5 (aspect = W/H = 0.8).
+ */
 export const CAKE_CAMERA = {
-  position: [0.0, 5.2, 8.6],
-  target: [0.0, 1.75, 0.0],
-  fovDeg: 34.0,
+  position: [0.0, 8.5, 10.5],
+  target: [0.0, 1.45, 0.0],
+  fovDeg: 30.0,
+  aspect: 0.8,
 };
 
 export const CAKE_TOP_Y = 3.1;
@@ -76,7 +81,7 @@ export const NUM_2_POINTS = [
   [0.12, 0.02],
 ];
 
-/** Projection d'un point 3D vers (x%, y%) dans un conteneur carré utilisant CAKE_CAMERA. */
+/** Projection d'un point 3D vers (x%, y%) dans le cadre CAKE_CAMERA.aspect (4:5). */
 export function projectCakePoint(x, y, z) {
   const [px, py, pz] = CAKE_CAMERA.position;
   const [tx, ty, tz] = CAKE_CAMERA.target;
@@ -111,7 +116,8 @@ export function projectCakePoint(x, y, z) {
   const zc = dx * fx + dy * fy + dz * fz;
 
   const t = Math.tan((CAKE_CAMERA.fovDeg * Math.PI) / 360);
-  const ndcX = xc / (zc * t);
+  const aspect = CAKE_CAMERA.aspect || 1;
+  const ndcX = xc / (zc * t * aspect);
   const ndcY = yc / (zc * t);
 
   return {

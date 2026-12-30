@@ -1,5 +1,5 @@
-import React, { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows, Environment, Lightformer, useGLTF } from '@react-three/drei';
 import * as THREE from 'three';
 
@@ -252,15 +252,41 @@ function CakeSceneContent({ litMap, onExtinguish, smokeKeys, reducedMotion }) {
   );
 }
 
+function aimCakeCamera(camera, width, height) {
+  camera.position.set(...CAKE_CAMERA.position);
+  camera.up.set(0, 1, 0);
+  camera.lookAt(...CAKE_CAMERA.target);
+  if (camera.isPerspectiveCamera) {
+    camera.fov = CAKE_CAMERA.fovDeg;
+    camera.near = 0.1;
+    camera.far = 60;
+    if (width && height) camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  }
+  camera.updateMatrixWorld();
+}
+
+function CakeCameraRig() {
+  const { camera, size } = useThree();
+
+  useLayoutEffect(() => {
+    aimCakeCamera(camera, size.width, size.height);
+  }, [camera, size.width, size.height]);
+
+  return null;
+}
+
 function CakeCanvas(props) {
   return (
     <Canvas
       dpr={[1, 1.5]}
       shadows
       camera={{ position: CAKE_CAMERA.position, fov: CAKE_CAMERA.fovDeg, near: 0.1, far: 60 }}
+      onCreated={({ camera, size }) => aimCakeCamera(camera, size.width, size.height)}
       gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
       style={{ background: 'transparent' }}
     >
+      <CakeCameraRig />
       <Environment resolution={256} frames={1}>
         <color attach="background" args={['#2C1B23']} />
         <Lightformer form="rect" intensity={3.0} color="#FFF7EC" position={[0, 6, 5]} scale={[9, 5, 1]} target={[0, 2, 0]} />
@@ -291,7 +317,7 @@ function CakeOverlayPoster({ litMap, onExtinguish, htmlSmoke, relitTick }) {
       />
       {/* Lueur chaude collective quand des bougies brillent */}
       {litMap.some(Boolean) ? (
-        <div className="pointer-events-none absolute left-1/2 top-[18%] h-[32%] w-[44%] -translate-x-1/2 rounded-full bg-amber-300/25 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute left-1/2 top-[12%] h-[20%] w-[48%] -translate-x-1/2 rounded-full bg-amber-300/25 blur-3xl" aria-hidden="true" />
       ) : null}
 
       {CANDLES_OVERLAY.map((c) => {
@@ -319,8 +345,8 @@ function CakeOverlayPoster({ litMap, onExtinguish, htmlSmoke, relitTick }) {
                 title={`Éteindre la bougie ${c.number}`}
                 className="group pointer-events-auto absolute cursor-pointer rounded-full bg-transparent focus:outline-none"
                 style={{
-                  width: 'clamp(22px, 7%, 34px)',
-                  height: 'clamp(34px, 10%, 50px)',
+                  width: '24px',
+                  height: isBig ? '40px' : '34px',
                   bottom: '-4px',
                   left: '0',
                   transform: 'translateX(-50%)',
@@ -438,15 +464,21 @@ export default function CakeSection() {
   const glowStrength = litCount / 20;
 
   return (
-    <section className="bg-section-blush relative overflow-hidden px-4 py-20 sm:py-28" aria-label={gateau.titre}>
+    <section
+      id="gateau"
+      className="bg-section-blush relative scroll-mt-2 overflow-hidden px-3 pt-12 pb-16 sm:px-6 sm:pt-20 sm:pb-24"
+      aria-label={gateau.titre}
+    >
       <div className="pointer-events-none absolute inset-x-0 top-10 flex justify-center" aria-hidden="true">
         <div className="h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(237,211,149,0.42)_0%,rgba(245,204,216,0.18)_42%,transparent_72%)] blur-2xl" />
       </div>
 
       <div className="mx-auto max-w-5xl">
-        <SectionHeading eyebrow={gateau.eyebrow} titre={gateau.titre} sousTitre={gateau.sousTitre} />
+        <div className="[&>div]:mb-6 sm:[&>div]:mb-10">
+          <SectionHeading eyebrow={gateau.eyebrow} titre={gateau.titre} sousTitre={gateau.sousTitre} />
+        </div>
 
-        <div className="mx-auto max-w-[620px]">
+        <div className="mx-auto max-w-[700px]">
           <FadeContent scrub className="relative">
             {/* Halo chaleureux derrière le gâteau */}
             <div
@@ -459,33 +491,34 @@ export default function CakeSection() {
               aria-hidden="true"
             />
 
-            <div className="card-luxe gold-frame relative overflow-visible rounded-[38px] p-3 shadow-luxe sm:p-5">
+            <div className="card-luxe gold-frame relative overflow-visible rounded-[32px] p-2.5 shadow-luxe sm:rounded-[38px] sm:p-5">
               {/* Petites étincelles décoratives */}
               <span className="pointer-events-none absolute -left-2 top-10 text-xl text-gold/60 sm:left-2 sm:text-2xl" aria-hidden="true">✦</span>
               <span className="pointer-events-none absolute -right-1 top-16 text-sm text-rose/50 sm:right-3 sm:text-lg" aria-hidden="true">✦</span>
               <span className="pointer-events-none absolute bottom-16 -left-1 text-sm text-rose/40 sm:left-4" aria-hidden="true">♥</span>
               <span className="pointer-events-none absolute -right-1 bottom-20 text-lg text-gold/55 sm:right-4" aria-hidden="true">✦</span>
 
-              <div className="mb-3 flex items-center justify-between gap-3 px-1 sm:mb-4 sm:px-2">
+              <div className="mb-2.5 flex items-center justify-between gap-2 px-1.5 sm:mb-3 sm:gap-3 sm:px-2">
                 <div className="flex items-center gap-2">
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-blush text-base shadow-inner" aria-hidden="true">🎂</span>
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-blush text-sm shadow-inner sm:h-9 sm:w-9 sm:text-base" aria-hidden="true">🎂</span>
                   <div className="leading-tight">
                     <p className="font-script text-2xl text-berry sm:text-3xl">Pour Farida</p>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold-deep">20 ans de lumière</p>
+                    <p className="text-[9.5px] font-semibold uppercase tracking-[0.16em] text-gold-deep sm:text-[10px] sm:tracking-[0.18em]">20 ans de lumière</p>
                   </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-cream/90 px-3 py-1.5 text-[11px] font-semibold text-berry shadow-card backdrop-blur sm:text-xs">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-gold/35 bg-cream/90 px-2.5 py-1 text-[11px] font-semibold text-berry shadow-card backdrop-blur sm:px-3 sm:py-1.5 sm:text-xs">
                   <span aria-hidden="true">🕯</span>
                   <span>{litCount}</span>
                   <span className="text-muted">/ 20</span>
                 </span>
               </div>
 
-              {/* Scène gâteau (carrée = caméra perspective cohérente) */}
-              <div className="relative mx-auto aspect-square w-full max-w-[520px]">
+              {/* Scène gâteau agrandie au format portrait 4:5 (même ratio que CAKE_CAMERA et gateau.png) */}
+              <div className="relative mx-auto aspect-[4/5] w-full max-w-[440px] sm:max-w-[490px]" data-cake-frame>
                 <div
                   ref={stageRef}
-                  className="relative h-full w-full overflow-hidden rounded-[30px] border border-gold/30 bg-[radial-gradient(ellipse_at_50%_22%,rgba(255,244,214,0.95)_0%,rgba(255,239,233,0.82)_34%,rgba(246,221,228,0.72)_68%,rgba(245,231,220,0.95)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_44px_-20px_rgba(157,82,107,0.35)]"
+                  data-cake-stage
+                  className="relative h-full w-full overflow-hidden rounded-[26px] border border-gold/30 bg-[radial-gradient(ellipse_at_50%_22%,rgba(255,244,214,0.95)_0%,rgba(255,239,233,0.82)_34%,rgba(246,221,228,0.72)_68%,rgba(245,231,220,0.95)_100%)] shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_18px_44px_-20px_rgba(157,82,107,0.35)] sm:rounded-[30px]"
                   {...(webglAvailable && isActive ? { 'data-webgl-scene': 'cake' } : {})}
                 >
                   {/* Vignette douce pour faire ressortir le gâteau */}
@@ -531,17 +564,17 @@ export default function CakeSection() {
                   )}
                 </div>
 
-                {/* Badge d'état flottant */}
-                <div className="pointer-events-none absolute left-1/2 top-3 z-10 -translate-x-1/2">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-gold/40 bg-cream/92 px-4 py-1.5 text-[11px] font-semibold text-berry shadow-card backdrop-blur sm:text-xs">
-                    <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: allOut ? '#C9A24B' : '#F0A45C', boxShadow: allOut ? 'none' : '0 0 8px rgba(255,180,90,0.9)' }} aria-hidden="true" />
-                    {gateau.restant(litCount)}
-                  </span>
-                </div>
               </div>
 
-              {/* Progression douce (20 points) */}
-              <div className="mx-auto mt-4 flex max-w-[360px] flex-col items-center gap-2 px-2">
+              <div className="mt-2 flex justify-center">
+                <span data-cake-status className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-gold/40 bg-cream/92 px-3 py-1 text-center text-[10.5px] font-semibold text-berry shadow-card backdrop-blur sm:gap-2 sm:px-4 sm:py-1.5 sm:text-xs">
+                  <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: allOut ? '#C9A24B' : '#F0A45C', boxShadow: allOut ? 'none' : '0 0 8px rgba(255,180,90,0.9)' }} aria-hidden="true" />
+                  {gateau.restant(litCount)}
+                </span>
+              </div>
+
+              {/* Progression douce (20 segments) + action principale regroupées sous le gâteau */}
+              <div className="mx-auto mt-3 flex max-w-[420px] flex-col items-center gap-2 px-1.5 sm:mt-4 sm:gap-2.5 sm:px-2">
                 <div className="flex w-full items-center justify-between gap-1" aria-hidden="true">
                   {litMap.map((lit, i) => (
                     <span
@@ -557,42 +590,48 @@ export default function CakeSection() {
                     />
                   ))}
                 </div>
-                <p className="text-center text-[11px] leading-relaxed text-muted sm:text-xs">
+                <p className="text-center text-[11px] leading-snug text-muted sm:text-xs sm:leading-relaxed">
                   {allOut
                     ? 'Ton vœu est prêt… ferme les yeux et laisse la magie faire le reste.'
                     : litCount === 20
                       ? 'Touche une flamme pour l’éteindre, ou souffle tout d’un coup.'
                       : gateau.restant(litCount) + ' — continue à souffler doucement…'}
                 </p>
+
+                {!allOut ? (
+                  <div className="mt-1.5 flex flex-wrap items-center justify-center gap-3 sm:mt-2">
+                    <StarBorder
+                      as="button"
+                      onClick={blowAll}
+                      theme="light"
+                      backgroundColor="#BE5375"
+                      textColor="#FFF9F3"
+                      borderColor="rgba(255,255,255,0.35)"
+                      color="#FFE3A3"
+                      radius={999}
+                      duration={4}
+                      stars={2}
+                      className="px-6 py-3 text-xs font-semibold shadow-luxe sm:px-8 sm:py-3.5 sm:text-sm"
+                    >
+                      💨 {gateau.boutonSouffler}
+                    </StarBorder>
+                  </div>
+                ) : (
+                  <div className="mt-1.5 flex flex-wrap items-center justify-center gap-2.5">
+                    <button type="button" onClick={relightAll} className="btn-cream px-5 py-2.5 text-xs font-semibold sm:text-sm">
+                      ↺ {gateau.boutonRejouer}
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
           </FadeContent>
         </div>
 
-        {/* Contrôles et message final */}
-        <div className="mt-8 flex flex-col items-center text-center">
-          {!allOut ? (
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <StarBorder
-                as="button"
-                onClick={blowAll}
-                theme="light"
-                backgroundColor="#BE5375"
-                textColor="#FFF9F3"
-                borderColor="rgba(255,255,255,0.35)"
-                color="#FFE3A3"
-                radius={999}
-                duration={4}
-                stars={2}
-                className="px-7 py-3.5 text-sm font-semibold shadow-luxe"
-              >
-                💨 {gateau.boutonSouffler}
-              </StarBorder>
-            </div>
-          ) : null}
-
+        {/* Message final « Fais un vœu » */}
+        <div className="mt-6 flex flex-col items-center text-center">
           <div
-            className={`letter-collapse mt-4 w-full ${allOut ? 'letter-collapse-open' : ''}`}
+            className={`letter-collapse w-full ${allOut ? 'letter-collapse-open' : ''}`}
             aria-live="polite"
             aria-hidden={!allOut}
           >

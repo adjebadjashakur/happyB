@@ -60,7 +60,7 @@ export default function GiftSection() {
   const { cadeau } = texts;
 
   return (
-    <section id="cadeau" className="bg-atelier relative overflow-hidden px-4 py-20 sm:py-28" aria-label={cadeau.titre}>
+    <section id="cadeau" className="bg-atelier relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={cadeau.titre}>
       <div className="mx-auto max-w-3xl">
         <SectionHeading eyebrow={cadeau.eyebrow} titre={cadeau.titre} sousTitre={cadeau.sousTitre} />
 

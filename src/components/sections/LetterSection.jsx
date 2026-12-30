@@ -21,7 +21,7 @@ export default function LetterSection() {
   };
 
   return (
-    <section id="lettre" className="bg-atelier relative overflow-hidden px-4 py-20 sm:py-28" aria-label={lettre.titre}>
+    <section id="lettre" className="bg-atelier relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={lettre.titre}>
       <div className="mx-auto max-w-3xl">
         <SectionHeading eyebrow={lettre.eyebrow} titre={lettre.titre} sousTitre={lettre.sousTitre} />
 

@@ -243,13 +243,13 @@ export default function BouquetSection() {
   );
 
   return (
-    <section ref={sectionRef} className="bg-section-blush relative overflow-hidden px-4 py-20 sm:py-28" aria-label={texts.bouquet.titre}>
+    <section ref={sectionRef} className="bg-section-blush relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={texts.bouquet.titre}>
       <div className="mx-auto max-w-5xl">
         <SectionHeading eyebrow={texts.bouquet.eyebrow} titre={texts.bouquet.titre} sousTitre={texts.bouquet.sousTitre} />
 
         <div
           ref={stageRef}
-          className="card-luxe relative mx-auto aspect-[4/4.4] w-full max-w-[560px] overflow-hidden rounded-[36px] sm:aspect-square"
+          className="card-luxe relative mx-auto aspect-[4/4.2] w-full max-w-[560px] overflow-hidden rounded-[28px] sm:aspect-square sm:rounded-[36px]"
           {...(webglAvailable && isActive ? { 'data-webgl-scene': 'bouquet' } : {})}
         >
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_38%,rgba(255,255,255,0.85),rgba(252,233,238,0.45)_60%,transparent_80%)]" aria-hidden="true" />

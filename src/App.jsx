@@ -72,6 +72,16 @@ function ScrollProgressBar() {
   );
 }
 
+function SectionLoading({ children, tone = 'bg-section-blush' }) {
+  return (
+    <div className={`${tone} flex min-h-[16rem] items-center justify-center px-4 py-10 sm:min-h-[24rem]`} role="status">
+      <p className="rounded-full border border-gold/30 bg-cream/85 px-5 py-2 text-sm font-medium text-berry shadow-card">
+        {children}
+      </p>
+    </div>
+  );
+}
+
 function FloatingNav() {
   const [open, setOpen] = useState(false);
 
@@ -108,7 +118,14 @@ function FloatingNav() {
               <li key={item.id}>
                 <a
                   href={`#${item.id}`}
-                  onClick={() => setOpen(false)}
+                  onClick={(e) => {
+                    setOpen(false);
+                    if (!document.getElementById(item.id)) {
+                      e.preventDefault();
+                      const lazyWrap = document.querySelector(`[data-section-lazy="${item.id}"]`);
+                      if (lazyWrap) lazyWrap.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
                   className="block rounded-xl px-3 py-2 text-xs font-medium text-ink transition hover:bg-blush hover:text-berry"
                 >
                   {item.label}
@@ -176,20 +193,20 @@ function PageContent() {
           <Countdown />
           <StoryChapters />
           <div id="bouquet">
-            <Suspense fallback={<div className="h-[80vh] bg-section-blush" aria-hidden="true" />}>
+            <Suspense fallback={<SectionLoading>Chargement du bouquet 3D…</SectionLoading>}>
               <BouquetSection />
             </Suspense>
           </div>
           <QualitiesSection />
           <div id="galerie">
-            <Suspense fallback={<div className="h-[80vh] bg-cream" aria-hidden="true" />}>
+            <Suspense fallback={<SectionLoading tone="bg-cream">Chargement des souvenirs…</SectionLoading>}>
               <GallerySection />
             </Suspense>
           </div>
           <WishesSection />
           <LetterSection />
           <div data-section-lazy="gateau">
-            <Suspense fallback={<div className="h-[80vh] bg-section-blush" aria-hidden="true" />}>
+            <Suspense fallback={<SectionLoading>Chargement du gâteau 3D…</SectionLoading>}>
               <CakeSection />
             </Suspense>
           </div>

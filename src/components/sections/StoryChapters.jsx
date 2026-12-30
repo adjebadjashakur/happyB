@@ -107,7 +107,7 @@ export default function StoryChapters() {
   );
 
   return (
-    <section id="histoire" className="bg-atelier relative overflow-hidden px-4 py-20 sm:py-28" aria-label={histoire.titre}>
+    <section id="histoire" className="bg-atelier relative overflow-hidden px-4 py-12 sm:py-20 lg:py-28" aria-label={histoire.titre}>
       <div ref={containerRef} className="mx-auto max-w-6xl">
         <SectionHeading eyebrow={histoire.eyebrow} titre={histoire.titre} sousTitre={histoire.sousTitre} />
 
@@ -125,7 +125,7 @@ export default function StoryChapters() {
             aria-hidden="true"
           />
 
-          <div className="flex flex-col gap-20 sm:gap-28">
+          <div className="flex flex-col gap-12 sm:gap-20 lg:gap-28">
             {histoire.chapitres.map((chapitre, index) => {
               const reversed = index % 2 === 1;
               return (
@@ -142,7 +142,7 @@ export default function StoryChapters() {
                   </div>
 
                   {/* Photo en arche, effet de profondeur */}
-                  <div className={`relative mx-auto w-full max-w-[340px] sm:max-w-[380px] ${reversed ? 'md:order-2' : 'md:order-1'}`}>
+                  <div className={`relative mx-auto w-full max-w-[280px] sm:max-w-[340px] lg:max-w-[380px] ${reversed ? 'md:order-2' : 'md:order-1'}`}>
                     <div className="rounded-t-[999px] rounded-b-[36px] border border-gold/45 bg-gradient-to-b from-gold-light/40 to-powder/30 p-2.5 shadow-luxe">
                       <div className="relative aspect-[3/4] overflow-hidden rounded-t-[999px] rounded-b-[28px] bg-blush">
                         <SafeImage
